@@ -44,6 +44,26 @@ A simple daily rhythm that works well:
 3. **You ask, Muse answers** — top shorts, a symbol's history,
    this week vs. last year — from your local repository of record.
 
+## ⚠️ It must be deployed on a local PC or Mac
+
+This GitHub repository is the **code**, not a running service. Nothing
+downloads, stores, or updates by itself in the cloud. To use it with
+Muse, deploy it on a **local PC or Mac that has the Muse app**:
+
+1. Install/open the **Muse app on that same computer**.
+2. Clone or download this repo onto that computer.
+3. Run the ingest once (below) so the local database is created.
+4. Schedule it — macOS: `bash app/install.sh` (launchd, Tue–Sat 05:00);
+   Windows/Linux: run `finra_ingest.py` from Task Scheduler / cron.
+5. Point Muse at the project folder. Muse reads
+   `exports/latest_summary.json` (and can query the local DuckDB
+   database) on that machine and builds your report from it.
+
+Keep that computer on and awake for the scheduled run — if it is off,
+that day is simply gap-filled on the next run, so no data is lost.
+No Muse app on the machine = no Muse report; the ingest alone still
+works as a plain local Short Sale database.
+
 ## Data source
 
 Public, no keys:
