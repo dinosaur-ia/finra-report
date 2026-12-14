@@ -1,15 +1,48 @@
-# finra-report
+# finra-report 📉
 
-Daily FINRA CNMS short-sale volume, ingested into DuckDB and summarized.
+**Your own local Short Sale report — built to work beautifully with
+[Meta Muse](https://muse.ai).**
 
-It downloads FINRA's public daily file, validates it completely before
-inserting anything, stores one row per `(trade_date, symbol)`, recomputes
-rolling metrics in one window-function update, and exports a JSON summary:
-top 5 by short volume, top 5 by short %, top 5 by combined score
-(total volume × short ratio) for the last 3 trading days, plus forecast
-top-10s from the same calendar dates a year earlier.
+Every trading day, FINRA publishes how much of each stock's volume was
+short sales. This little project keeps that history for you, on your own
+computer: it downloads FINRA's public daily file, checks it carefully,
+stores it in a local DuckDB database, and writes a friendly JSON summary
+you (or your Muse) can read in seconds.
 
-> CNMS is short-**sale** volume (flow), not short interest.
+What you get in the summary:
+
+- 🏆 **Top 5 by short volume** — where the most short selling happened
+- 📊 **Top 5 by short %** — where shorts were the biggest share of volume
+- 🎯 **Top 5 by combined score** — high volume *and* high short %
+  (total volume × short ratio)
+- 🔮 **Forecast top-10s** — the same calendar dates a year earlier,
+  for this week and next week
+
+…shown for each of the last 3 trading days, across all ~12,300 symbols.
+
+> CNMS is short-**sale** volume (the day's flow), not short interest
+> (the total position). That distinction matters, and this report
+> keeps it honest.
+
+## Why local? Why Meta Muse?
+
+Your database lives **on your machine** — no account, no API key, no
+cloud bill, and your history grows every day whether or not anyone is
+watching. That makes it ideal to use with **Meta Muse**: let the
+ingest run on a schedule (for example early each morning), and let
+Muse verify the run, read `exports/latest_summary.json`, and turn it
+into a report, a dashboard/Space, or a plain-English answer to
+*"what was heavily shorted this week?"* — while the data itself stays
+yours, locally.
+
+A simple daily rhythm that works well:
+
+1. **05:00 Tue–Sat** — this app loads yesterday's FINRA file
+   (see the macOS schedule below).
+2. **A little later** — Muse checks the summary: right date,
+   sensible row count, no gaps.
+3. **You ask, Muse answers** — top shorts, a symbol's history,
+   this week vs. last year — from your local repository of record.
 
 ## Data source
 
