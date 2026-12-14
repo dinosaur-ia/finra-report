@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+db/
+logs/
+exports/
+*.duckdb
+*.log
+.DS_Store
+.env
