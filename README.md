@@ -1,6 +1,6 @@
 # finra-report 📉
 
-**Your own local Short Sale report — built to work beautifully with
+**Your own local Short Sale report — built to work very good with
 [Meta Muse](https://muse.ai).**
 
 Every trading day, FINRA publishes how much of each stock's volume was
